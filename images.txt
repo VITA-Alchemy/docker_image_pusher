@@ -40,4 +40,4 @@
 #gpustack/runner:cuda13.0-vllm0.31.0
 #gpustack/runner:cuda13.0-vllm0.32.0
 #quay.io/ascend/vllm-ascend:v0.30.0-310p
-vllm/vllm-openai:qwen4
+vllm/vllm-openai:qwen4-cu129
