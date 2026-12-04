@@ -39,6 +39,15 @@ jobs:
         # remove-codeql: 'true'
         build-mount-path: '/var/lib/docker/'
 
+    - name: Move containerd data to build disk
+      run: |
+        sudo systemctl stop docker
+        sudo systemctl stop containerd
+        sudo test ! -e /var/lib/docker/containerd-root
+        sudo mv /var/lib/containerd /var/lib/docker/containerd-root
+        sudo ln -s /var/lib/docker/containerd-root /var/lib/containerd
+        sudo systemctl start containerd
+
     - name: Restart docker
       run: sudo service docker restart
 
