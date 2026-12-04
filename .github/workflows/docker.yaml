@@ -34,8 +34,8 @@ jobs:
         swap-size-mb: 128
         remove-dotnet: 'true'
         remove-haskell: 'true'
+        remove-android: 'true'
         # 如果空间还是不够用，可以把以下开启，清理出更多空间
-        # remove-android: 'true'
         # remove-codeql: 'true'
         build-mount-path: '/var/lib/docker/'
 
@@ -93,7 +93,7 @@ jobs:
                     duplicate_images[$image_name]="true"
                  fi
             else
-                # 存镜像的命名空间
+                # 存命名空间
                 temp_map[$image_name]=$name_space
             fi       
         done < images.txt
