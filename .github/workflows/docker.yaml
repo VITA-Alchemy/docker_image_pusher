@@ -40,7 +40,17 @@ jobs:
         build-mount-path: '/var/lib/docker/'
 
     - name: Restart docker
-      run: sudo service docker restart
+      run: |
+        if [ -f /etc/docker/daemon.json ]; then
+          sudo cat /etc/docker/daemon.json
+        else
+          echo '{}'
+        fi | jq '.features = ((.features // {}) + {"containerd-snapshotter": false}) | .["storage-driver"] = "overlay2" | .["data-root"] = "/var/lib/docker"' > "$RUNNER_TEMP/daemon.json"
+        sudo mkdir -p /etc/docker
+        sudo install -m 644 "$RUNNER_TEMP/daemon.json" /etc/docker/daemon.json
+        sudo service docker restart
+        test "$(docker info --format '{{.Driver}}')" = overlay2
+        test "$(docker info --format '{{.DockerRootDir}}')" = /var/lib/docker
 
     - name: Free up disk space complete
       run: |
